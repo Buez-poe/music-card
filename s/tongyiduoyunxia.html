@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>同一朵云下 - 杯水何足劳</title>
+
+<!-- 钉钉/微信 抓取卡片用：必须服务端就存在，不能靠 JS 生成 -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="点歌台" />
+<meta property="og:title" content="同一朵云下" />
+<meta property="og:description" content="杯水何足劳｜《同一朵云下》｜点开这张卡片，在 QQ 音乐点播放键就能听" />
+<meta property="og:url" content="https://buez-poe.github.io/music-card/s/tongyiduoyunxia.html" />
+<meta property="og:image" content="https://buez-poe.github.io/music-card/img/tongyiduoyunxia.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="music:musician" content="杯水何足劳" />
+<meta name="description" content="杯水何足劳｜《同一朵云下》｜点开这张卡片，在 QQ 音乐点播放键就能听" />
+<meta name="theme-color" content="#0b0d18" />
+<link rel="image_src" href="https://buez-poe.github.io/music-card/img/tongyiduoyunxia.jpg" />
+
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070810; color: #eef1f8; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+         padding: 18px 14px 40px; overflow-x: hidden; }
+  .card { width: auto; max-width: 640px; margin: 0 auto; background: #12141f; border-radius: 20px; overflow: hidden;
+          box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .hero { position: relative; aspect-ratio: 1200 / 630; background: #0d0f18; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: 100%; }
+  .body { padding: 22px 24px 26px; }
+  .t { font-size: 24px; font-weight: 700; letter-spacing: .2px; }
+  .a { margin-top: 6px; color: #9aa4bb; font-size: 14px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px;
+         background: linear-gradient(135deg,#3b6ef6,#7a4df0); color: #fff; text-decoration: none;
+         padding: 15px 18px; border-radius: 14px; font-size: 16px; font-weight: 600; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { margin-top: 10px; background: #1b1f2e; border: 1px solid #2b3247; font-weight: 500; color: #c7cee0; font-size: 14px; }
+  .tip { margin-top: 14px; color: #7e879c; font-size: 12.5px; line-height: 1.8; }
+  .bar { height: 3px; background: #2a2f42; border-radius: 2px; margin-top: 22px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#3b6ef6,#7a4df0); }
+  .hero .play { position: absolute; right: 16px; bottom: 16px; width: 58px; height: 58px; border-radius: 50%;
+        border: 0; background: rgba(255,255,255,.94); cursor: pointer;
+        box-shadow: 0 10px 28px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+  .hero .play::before { content: ''; border-left: 17px solid #10131f; border-top: 11px solid transparent;
+        border-bottom: 11px solid transparent; margin-left: 5px; }
+  .hero .play.on::before { border: 0; width: 6px; height: 18px;
+        border-left: 5px solid #10131f; border-right: 5px solid #10131f; margin-left: 0; }
+  audio { width: 100%; margin-top: 18px; height: 42px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hero"><img src="https://buez-poe.github.io/music-card/img/tongyiduoyunxia.jpg" alt="同一朵云下" /><button class="play" id="play" aria-label="播放"></button></div>
+  <div class="body">
+    <div class="t">同一朵云下</div>
+    <div class="a">杯水何足劳　·　同一朵云下</div>
+    <audio id="au" controls preload="metadata" src="https://buez-poe.github.io/music-card/audio/tongyiduoyunxia.wav"></audio>
+    <a class="btn" id="open" href="https://y.qq.com/n/ryqq/songDetail/00052bYv0QxF3g" rel="noopener">在 QQ 音乐打开</a>
+    <a class="btn ghost" href="https://y.qq.com/m/download.html?autodown=1&amp;ADTAG=nq_fxy_yyrgqhbbf&amp;api=media.playSonglist&amp;action=play&amp;song%5B0%5D%5Bsongid%5D=747393972" rel="noopener">手机装了就点这里，直接进 App</a>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="tip">
+      点封面右下角白色播放键，就地播放（电脑和手机都行，首次会缓冲几秒）。<br />想听完整版 / 高音质，点上面的「在 QQ 音乐打开」。
+    </div>
+  </div>
+</div>
+<script>
+  // 只在真人打开时跳转；抓取卡片的服务端拿不到这段 JS，所以不影响 OGP
+  var au = document.getElementById('au');
+  var playBtn = document.getElementById('play');
+
+  if (au && playBtn) {
+    playBtn.addEventListener('click', function () {
+      if (au.paused) { au.play(); } else { au.pause(); }
+    });
+    au.addEventListener('play', function () { playBtn.classList.add('on'); });
+    au.addEventListener('pause', function () { playBtn.classList.remove('on'); });
+    au.addEventListener('ended', function () { playBtn.classList.remove('on'); });
+  }
+
+  var qs = new URLSearchParams(location.search);
+  // 有音频时不再自动跳：跳走会打断本页播放
+  if (!au && !qs.get('stay')) {
+    var bar = document.getElementById('bar');
+    var t0 = Date.now();
+    var it = setInterval(function () { bar.style.width = Math.min(100, (Date.now() - t0) / 8) + '%'; }, 30);
+    setTimeout(function () { clearInterval(it); location.href = "https://y.qq.com/n/ryqq/songDetail/00052bYv0QxF3g"; }, 800);
+  }
+</script>
+</body>
+</html>
